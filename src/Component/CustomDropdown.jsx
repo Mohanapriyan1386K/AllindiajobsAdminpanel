@@ -26,6 +26,7 @@ const CustomDropdown = ({
   required = false,
   name,
   multiple = false,
+  sx = {},
 }) => {
   return (
     <FormControl
@@ -33,7 +34,7 @@ const CustomDropdown = ({
       size={size}
       error={error}
       disabled={disabled}
-      sx={{display:"flex",gap:0}}
+      sx={{ display: "flex", gap: 0, ...sx }}
     >
        {label && (
         <Typography

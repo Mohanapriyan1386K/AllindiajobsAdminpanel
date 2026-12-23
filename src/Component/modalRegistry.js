@@ -6,6 +6,7 @@ import CategoryForm from "../Screen/Categories/CategoryForm";
 import AdminAccountForm from "../Screen/AdminAccounts/AdminAccountForm";
 import IndustryForm from "../Screen/Industries/IndustryForm";
 import ImagePreviewModal from "./ImagePreviewModal";
+import BannerForm from "../Screen/Banners/BannerForm";
 
 const modalRegistry = {
   CONFIRMATION_MODAL: ConfirmationModal,
@@ -16,6 +17,7 @@ const modalRegistry = {
   ADMIN_ACCOUNT_FORM: AdminAccountForm,
   INDUSTRY_FORM: IndustryForm,
   IMAGE_PREVIEW: ImagePreviewModal,
+  BANNER_FORM: BannerForm,
 };
 
 export default modalRegistry;

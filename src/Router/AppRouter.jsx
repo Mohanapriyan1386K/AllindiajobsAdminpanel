@@ -17,6 +17,7 @@ import AuditLogsPage from "../Screen/AuditLogs";
 import AdminAccountsPage from "../Screen/AdminAccounts";
 import PaymentsPage from "../Screen/Payments";
 import PremiumSettingsPage from "../Screen/PremiumSettings";
+import BannersPage from "../Screen/Banners";
 
 const Login = lazy(() => import("../Screen/Auth/Login"));
 const Loading = () => (
@@ -53,6 +54,7 @@ const router = createBrowserRouter([
           { path: "admins", element: <AdminAccountsPage /> },
           { path: "payments", element: <PaymentsPage /> },
           { path: "premium", element: <PremiumSettingsPage /> },
+          { path: "banners", element: <BannersPage /> },
           { path: "*", element: <Navigate to="/admin/dashboard" replace /> },
         ],
       },

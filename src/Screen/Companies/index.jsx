@@ -1,16 +1,15 @@
 import { useCallback, useEffect, useState } from "react";
-import { Alert, Box, IconButton, MenuItem, TextField, Tooltip } from "@mui/material";
+import { Alert, Box, IconButton, Tooltip } from "@mui/material";
 import { useDispatch } from "react-redux";
 import CustomPageHeader from "../../Component/CustomPageHeader";
 import CustomTable from "../../Component/CustomTable";
 import StatusChip from "../../Component/StatusChip";
 import ReusableActionButtons from "../../Component/ReusableActionButtons";
-import {
-  createAdminRecord,
-  listAdminRecords,
-  changeAdminRecord,
-} from "../../Api/adminApi";
+import { listAdminRecords, changeAdminRecord } from "../../Api/adminApi";
 import { openModal } from "../../Redux/Reducers/modalSlice";
+import ReusableInput from "../../Component/ReusableInput";
+import CustomDropdown from "../../Component/CustomDropdown";
+import useDebouncedValue from "../../Hook/useDebouncedValue";
 
 export default function CompaniesPage() {
   const dispatch = useDispatch();
@@ -20,6 +19,7 @@ export default function CompaniesPage() {
   const [page, setPage] = useState(1);
   const [total, setTotal] = useState(0);
   const [q, setQ] = useState("");
+  const search = useDebouncedValue(q);
   const [status, setStatus] = useState("");
   const load = useCallback(async () => {
     setLoading(true);
@@ -28,7 +28,7 @@ export default function CompaniesPage() {
       const result = await listAdminRecords("/admin/companies", {
         page,
         limit: 20,
-        ...(q && { q }),
+        ...(search && { q: search }),
         ...(status && { status }),
       });
       setRows(result.rows);
@@ -38,7 +38,7 @@ export default function CompaniesPage() {
     } finally {
       setLoading(false);
     }
-  }, [page, q, status]);
+  }, [page, search, status]);
   useEffect(() => {
     load();
   }, [load]);
@@ -98,33 +98,8 @@ export default function CompaniesPage() {
         onButtonClick={() => edit(null)}
         extraAction={
           <>
-            <TextField
-              size="small"
-              label="Search companies"
-              value={q}
-              onChange={(e) => {
-                setQ(e.target.value);
-                setPage(1);
-              }}
-            />
-            <TextField
-              select
-              size="small"
-              label="Status"
-              value={status}
-              onChange={(e) => {
-                setStatus(e.target.value);
-                setPage(1);
-              }}
-              sx={{ width: 140 }}
-            >
-              <MenuItem value="">All</MenuItem>
-              {["draft", "published", "archived"].map((v) => (
-                <MenuItem key={v} value={v}>
-                  {v}
-                </MenuItem>
-              ))}
-            </TextField>
+            <ReusableInput name="companySearch" label="Search companies" value={q} onChange={(e) => { setQ(e.target.value); setPage(1); }} sx={{ minWidth: 220 }} />
+            <CustomDropdown name="companyStatus" label="Status" value={status} options={[{ value: "", label: "All" }, ...["draft", "published", "archived"].map((value) => ({ value, label: value }))]} onChange={(value) => { setStatus(value); setPage(1); }} sx={{ width: 150 }} />
           </>
         }
       />
