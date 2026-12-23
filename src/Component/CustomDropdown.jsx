@@ -104,7 +104,8 @@ const CustomDropdown = ({
             height: "38px !important ",
             paddingTop: "0",
             paddingBottom: "0",
-            backgroundColor:"white"
+            backgroundColor:"rgba(255,255,255,.76)",
+            backdropFilter:"blur(8px)"
           },
 
           "& .MuiOutlinedInput-notchedOutline": {

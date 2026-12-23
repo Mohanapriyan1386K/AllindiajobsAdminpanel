@@ -49,8 +49,8 @@ export default function Login() {
         display: "grid",
         placeItems: "center",
         p: 2,
-        background:
-          "radial-gradient(circle at 12% 12%, #eee7fc, transparent 34%), #f7f8fa",
+          background:
+          "radial-gradient(circle at 12% 12%, rgba(167,139,250,.28), transparent 34%), radial-gradient(circle at 90% 85%, rgba(196,181,253,.3), transparent 32%), linear-gradient(145deg,#f8f7fc,#eff1f8)",
       }}
     >
       <Paper
@@ -63,6 +63,8 @@ export default function Login() {
           borderRadius: 4,
           border: "1px solid #eaedf0",
           boxShadow: "0 24px 70px rgba(23,43,58,.09)",
+          background: "rgba(255,255,255,.72)",
+          backdropFilter: "blur(22px)",
         }}
       >
         <Box sx={{ display: "flex", alignItems: "center", gap: 1.3, mb: 5 }}>

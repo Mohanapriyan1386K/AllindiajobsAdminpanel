@@ -29,9 +29,19 @@ const GlobalModal = () => {
       open={open}
       maxWidth={maxWidth}
       fullWidth
+      sx={{
+        "& .MuiBackdrop-root": { backdropFilter: "none", backgroundColor: "rgba(31,20,58,.3)" },
+        "& .MuiDialog-paper": { backgroundColor: "#FFFFFF !important", opacity: "1 !important", backdropFilter: "none !important" },
+      }}
       PaperProps={{
         sx: {
           height: "80vh",
+          backgroundColor: "#FFFFFF !important",
+          opacity: "1 !important",
+          backdropFilter: "none !important",
+          border: "1px solid #E7E5EF",
+          borderRadius: 3,
+          boxShadow: "0 30px 90px rgba(31,22,58,.22)",
         },
       }}
     >
@@ -51,7 +61,7 @@ const GlobalModal = () => {
           </IconButton>
         </DialogTitle>
       )}
-      <DialogContent>{Component && <Component {...props} />}</DialogContent>
+      <DialogContent sx={{ backgroundColor: "#FFFFFF" }}>{Component && <Component {...props} />}</DialogContent>
     </Dialog>
   );
 };

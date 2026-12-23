@@ -114,7 +114,8 @@ const ReusableInput = React.memo(({
         sx={{
           "& .MuiOutlinedInput-root": {
             borderRadius: "var(--app-input-border-radius)",
-            backgroundColor: "#fff",
+            backgroundColor: "rgba(255,255,255,.72)",
+            backdropFilter: "blur(8px)",
             minHeight: "38px",
 
             "& fieldset": {

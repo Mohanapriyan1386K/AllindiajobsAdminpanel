@@ -97,9 +97,11 @@ const CustomPageHeader = ({
             gap: 1.5,
             flexWrap: "wrap",
             alignItems: "center",
-            border: "1px solid #E2E8F0",
-            borderRadius: 2,
-            backgroundColor: "#FFFFFF",
+            border: "1px solid rgba(255,255,255,.92)",
+            borderRadius: 3,
+            backgroundColor: "rgba(255,255,255,.54)",
+            backdropFilter: "blur(18px)",
+            boxShadow: "0 10px 30px rgba(44,32,82,.045)",
           }}
         >
           {extraAction}

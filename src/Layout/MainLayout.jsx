@@ -34,7 +34,7 @@ export default function MainLayout() {
       }),
     );
   return (
-    <Box sx={{ minHeight: "100vh", bgcolor: "#f6f8fb" }}>
+    <Box sx={{ minHeight: "100vh", background: "radial-gradient(ellipse at 8% 0%, rgba(196,181,253,.22), transparent 35%), radial-gradient(ellipse at 90% 18%, rgba(221,214,254,.25), transparent 32%), linear-gradient(145deg,#f8f7fc 0%,#f0f2f9 100%)", backgroundAttachment: "fixed" }}>
       <Sidebar
         collapsed={collapsed}
         onToggleCollapse={() => setCollapsed((value) => !value)}
@@ -55,8 +55,10 @@ export default function MainLayout() {
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
-            bgcolor: "white",
-            borderBottom: "1px solid #e5ebf2",
+            bgcolor: "rgba(255,255,255,.68)",
+            backdropFilter: "blur(18px)",
+            borderBottom: "1px solid rgba(255,255,255,.8)",
+            boxShadow: "0 8px 30px rgba(45,35,75,.045)",
             position: "sticky",
             top: 0,
             zIndex: 5,

@@ -106,9 +106,10 @@ const CustomTable = ({
         minWidth: 0,
         borderRadius: 2.5,
         overflow: "hidden",
-        border: "1px solid #E2E8F0",
-        boxShadow: "0 10px 30px rgba(15, 23, 42, 0.06)",
-        backgroundColor: "#fff",
+        border: "1px solid rgba(255,255,255,.92)",
+        boxShadow: "0 18px 42px rgba(38, 28, 70, 0.075)",
+        backgroundColor: "rgba(255,255,255,.72)",
+        backdropFilter: "blur(18px)",
       }}
     >
       <TableContainer
@@ -245,7 +246,7 @@ const CustomTable = ({
                           minWidth: INDEX_WIDTH,
                           maxWidth: INDEX_WIDTH,
                           py: 1.8,
-                          backgroundColor: "#FFFFFF",
+                          backgroundColor: "rgba(255,255,255,.91)",
                           borderBottom: "1px solid #edf2f7",
                           boxShadow: { xs: "none", md: "4px 0 8px rgba(15, 23, 42, 0.06)" },
                         }}
@@ -272,7 +273,7 @@ const CustomTable = ({
                                 width: "1%",
                                 minWidth: "max-content",
                               }),
-                              backgroundColor: "#FFFFFF",
+                              backgroundColor: "rgba(255,255,255,.91)",
                               fontSize:"10px",
                               boxShadow: { xs: "none", md: "4px 0 8px rgba(15, 23, 42, 0.06)" },
                             }),
@@ -283,7 +284,7 @@ const CustomTable = ({
                               width: ACTIONS_WIDTH,
                               minWidth: ACTIONS_WIDTH,
                               maxWidth: ACTIONS_WIDTH,
-                              backgroundColor: "#FFFFFF",
+                              backgroundColor: "rgba(255,255,255,.88)",
                               boxShadow: { xs: "none", md: "-4px 0 8px rgba(15, 23, 42, 0.06)" },
                             }),
                           }}
@@ -306,11 +307,11 @@ const CustomTable = ({
                       transition: "0.2s",
 
                       "&:nth-of-type(even)": {
-                        backgroundColor: "#f8fafc",
+                        backgroundColor: "rgba(245,243,251,.74)",
                       },
 
                       "&:hover": {
-                        backgroundColor: "#F1F5F9",
+                        backgroundColor: "rgba(237,233,254,.7)",
                       },
                     }}
                   >
@@ -337,7 +338,7 @@ const CustomTable = ({
 
                           py: 1.8,
 
-                          backgroundColor: "#FFFFFF",
+                          backgroundColor: "rgba(255,255,255,.88)",
 
                           borderBottom: "1px solid #edf2f7",
 
@@ -383,7 +384,7 @@ const CustomTable = ({
 
                               boxSizing: "border-box",
 
-                              backgroundColor: "#FFFFFF",
+                              backgroundColor: "rgba(255,255,255,.88)",
 
                               boxShadow: { xs: "none", md: "4px 0 8px rgba(15, 23, 42, 0.06)" },
                             }),
@@ -404,7 +405,7 @@ const CustomTable = ({
 
                               boxSizing: "border-box",
 
-                              backgroundColor: "#FFFFFF",
+                              backgroundColor: "rgba(255,255,255,.88)",
 
                               boxShadow: { xs: "none", md: "-4px 0 8px rgba(15, 23, 42, 0.06)" },
                             }),

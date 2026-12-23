@@ -9,7 +9,7 @@ function MainLayoutWrapper({ children, sx = {} }) {
         minHeight: "calc(100vh - 72px)",
         px: { xs: 2, sm: 3, md: 4 },
         py: { xs: 2.5, sm: 3, md: 4 },
-        bgcolor: "#f6f8fb",
+        bgcolor: "transparent",
         ...sx,
       }}
     >
