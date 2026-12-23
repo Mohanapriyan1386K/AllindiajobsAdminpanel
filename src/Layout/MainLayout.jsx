@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { Outlet, useLocation, useNavigate } from "react-router-dom";
 import { Avatar, Box, Button, Typography } from "@mui/material";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import LockResetIcon from "@mui/icons-material/LockReset";
+import { motion, useReducedMotion } from "framer-motion";
 import Sidebar from "./Sidebar";
 import { signOut } from "../Services/adminData";
 import { useDispatch } from "react-redux";
@@ -80,23 +81,23 @@ export default function MainLayout() {
               All India Jobs
             </Box>
             <Avatar src={user.photoUrl} sx={{ width: 32, height: 32, bgcolor: "primary.main" }}>{user.name?.[0] || "A"}</Avatar>
+            <Button size="small" variant="outlined" startIcon={<LockResetIcon />} onClick={() => dispatch(openModal({ title: "Change password", component: "CHANGE_ADMIN_PASSWORD", maxWidth: "sm" }))}>
+              Change password
+            </Button>
             <Button size="small" variant="outlined" onClick={logout}>
               Logout
             </Button>
           </Box>
         </Box>
         <MainLayoutWrapper>
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={location.pathname}
-              initial={{ opacity: 0, y: reduceMotion ? 0 : 10, filter: reduceMotion ? "none" : "blur(3px)" }}
-              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-              exit={{ opacity: 0, y: reduceMotion ? 0 : -4, filter: reduceMotion ? "none" : "blur(2px)" }}
-              transition={{ duration: reduceMotion ? 0 : 0.22, ease: "easeOut" }}
-            >
-              <Outlet />
-            </motion.div>
-          </AnimatePresence>
+          <motion.div
+            key={location.pathname}
+            initial={{ opacity: 0, y: reduceMotion ? 0 : 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={reduceMotion ? { duration: 0 } : { duration: 0.2, ease: "easeOut" }}
+          >
+            <Outlet />
+          </motion.div>
         </MainLayoutWrapper>
       </Box>
     </Box>
