@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Outlet, useLocation, useNavigate } from "react-router-dom";
 import { Avatar, Box, Button, Typography } from "@mui/material";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import Sidebar from "./Sidebar";
 import { signOut } from "../Services/adminData";
 import { useDispatch } from "react-redux";
@@ -14,6 +15,7 @@ export default function MainLayout() {
   const dispatch = useDispatch();
   const width = collapsed ? 76 : 250;
   const location = useLocation();
+  const reduceMotion = useReducedMotion();
   const title = MenuItem.find((item) => location.pathname === item.path)?.title || "Overview";
   let user = {};
   try { user = JSON.parse(localStorage.getItem("adminUser") || "{}"); } catch {}
@@ -84,7 +86,17 @@ export default function MainLayout() {
           </Box>
         </Box>
         <MainLayoutWrapper>
-          <Outlet />
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={location.pathname}
+              initial={{ opacity: 0, y: reduceMotion ? 0 : 10, filter: reduceMotion ? "none" : "blur(3px)" }}
+              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              exit={{ opacity: 0, y: reduceMotion ? 0 : -4, filter: reduceMotion ? "none" : "blur(2px)" }}
+              transition={{ duration: reduceMotion ? 0 : 0.22, ease: "easeOut" }}
+            >
+              <Outlet />
+            </motion.div>
+          </AnimatePresence>
         </MainLayoutWrapper>
       </Box>
     </Box>
