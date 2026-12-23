@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 277 79" role="img" aria-labelledby="title">
+  <title id="title">Hypro Tek Construction Solutions</title>
+  <g fill="none" fill-rule="evenodd">
+    <path fill="#006A9D" d="M0 18 14 10v48l10 6V2l14 8v62L0 56z"/>
+    <path fill="#EC0033" d="M27 3 61 22v35L48 65V29l-10-6v35H27z"/>
+    <text x="68" y="49" fill="#006A9D" font-family="Arial, Helvetica, sans-serif" font-size="45" font-weight="800" letter-spacing="-2.4">Hypro Tek</text>
+    <text x="65" y="70" fill="#EC0033" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="800" letter-spacing="-.5">CONSTRUCTION SOLUTIONS</text>
+  </g>
+</svg>

@@ -1,0 +1,20 @@
+export const theme={
+    primarycolor:"#6D28D9",
+    primaryHover:"#5B21B6",
+    primarySoft:"rgba(109,40,217,0.09)",
+    primaryShadow:"rgba(109,40,217,0.22)",
+    accent:"#EC0033",
+    accentHover:"#C9002B",
+    accentSoft:"rgba(236,0,51,0.07)",
+    cancel:"#64748B",
+    sidebarcolor:"#ffffff",
+    sidebarActivecolor:"#F1EAFE",
+    sidebarHovercolor:"rgba(109,40,217,0.08)",
+    sidebarHoverTextcolor:"#5B21B6",
+    sidebarTextcolor:"#16384a",
+    sidebarMutedTextcolor:"#6b7f8c",
+    sidebarBordercolor:"#e5ebf2",
+    inputBordercolor:"",
+    primaryButtoncolor:"#6D28D9",
+    primaryButtoncolorHover:"#5B21B6"
+}
